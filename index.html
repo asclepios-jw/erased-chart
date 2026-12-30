@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>결괏값을 지운 차트</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>결괏값을 지운 차트</h1><p id="say" aria-live="polite"></p></header>
+<main>
+  <section id="sheet"><div id="who" role="group" aria-label="환자 고르기"></div><p id="info"></p>
+    <canvas id="chart" tabindex="0" role="img" aria-label="48시간 동안의 측정과 검사 시점. 빈 곳을 누르면 검사를 더하고 점을 누르면 지운다. 화살표로 옮기고 엔터로 더하거나 지운다"></canvas>
+    <p id="hint"></p></section>
+  <aside><h2>시점만 본 모델이 매긴 위험</h2><p id="risk"></p><div id="gauge"><i></i><b></b></div><p id="why"></p>
+    <div id="act"><button type="button" id="more">혈액 검사를 두 배로</button><button type="button" id="less">혈액 검사를 절반으로</button><button type="button" id="vent">인공호흡기 기록 지우기</button><button type="button" id="undo">처음으로</button><button type="button" id="val" aria-pressed="false">지운 수치 보기</button></div></aside>
+</main>
+<section id="cmp"><h2>수치를 지워도 얼마나 맞히나</h2><div id="bars"></div><p>한 번도 보지 않은 4,000명에서 잰 AUROC입니다. 숨진 환자와 퇴원한 환자를 한 명씩 골랐을 때 숨진 쪽의 위험을 더 높게 매길 확률이고, 0.5면 동전 던지기와 같습니다.</p></section>
+<footer>
+  <h2>이것이 왜 문제인가요</h2>
+  <p>검사는 저절로 생기지 않습니다. 의료진이 환자를 보고 정합니다. 그래서 검사 시점에는 이미 의료진의 판단이 들어 있고, 모델은 환자의 몸이 아니라 그 판단을 배울 수 있습니다. 병원이 검사하는 습관을 바꾸면 환자는 그대로인데 위험만 달라집니다.</p>
+  <ul><li>검사 횟수를 두 배로 늘리면, 시점만 본 모델이 고위험으로 찍는 환자가 10.0%에서 13.5%로 늡니다. 절반으로 줄이면 6.2%로 줍니다. 수치를 함께 본 모델은 9.8%와 10.8%로 거의 흔들리지 않습니다. 환자마다 달라서, 거의 바뀌지 않거나 반대로 움직이는 사람도 있습니다.</li><li>시점만 본 모델이 가장 많이 기댄 것은 인공호흡기를 쓴 기록입니다. 이것과 산소 농도를 빼도 AUROC는 0.750이고, 혈액 검사 시점만 남겨도 0.723입니다.</li><li>수치에 시점을 더해도 0.853에서 0.858로 거의 늘지 않습니다. 이 자료에서는 수치가 시점의 정보를 대부분 품고 있습니다.</li><li>자주 검사해서 위험한 것이 아닙니다. 위험해 보여서 자주 검사한 것인지, 병동의 습관인지는 이 자료로 가릴 수 없습니다.</li><li>화면의 위험은 브라우저에서 바로 셈하는 단순한 모델(AUROC 0.745)의 값입니다. 막대의 0.767은 더 복잡한 모델의 것입니다.</li><li>이름을 지우고 공개한 어른 환자의 기록입니다. 중환자실에 48시간 넘게 있던 사람만 들어 있습니다. 진료에 쓸 수 없습니다.</li></ul>
+  <p>자료: <a href="https://physionet.org/content/challenge-2012/1.0.0/">PhysioNet/Computing in Cardiology Challenge 2012</a> (Silva 외), <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. 환자 여덟 명의 기록과 12,000명에서 계산한 값을 담았습니다.</p>
+</footer>
+<script src="data.js"></script><script src="risk.js"></script><script src="app.js"></script>
+</body>
+</html>
