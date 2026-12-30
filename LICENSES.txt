@@ -4,7 +4,7 @@
    Predicting Mortality of ICU Patients: The PhysioNet/Computing in Cardiology Challenge 2012. https://physionet.org/content/challenge-2012/1.0.0/
    Silva I, Moody G, Scott DJ, Celi LA, Mark RG. Computing in Cardiology 39:245-248 (2012).
    Open Data Commons Attribution License v1.0. https://opendatacommons.org/licenses/by/1-0/
-   고친 것: 12,000명으로 모델을 배우고 시험했다. 화면에는 시험 묶음의 여덟 명을 골라 기록 번호를 빼고 담았다.
+   고친 것: 12,000명으로 모델을 배우고 시험했다. 화면에는 시험 묶음의 여덟 명을 골라 기록 번호를 빼고 담았다. 골라 보기에는 시험 묶음의 스물네 명을 무작위로 뽑아 측정 시점만 담았다.
 2. 화면 글꼴 (SIL Open Font License 1.1)
    fonts/Body-*.woff2: IBM Corp.의 한글 글꼴에서 쓰는 글자만 남기고 이름을 바꾼 것
    Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
