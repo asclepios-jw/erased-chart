@@ -10,18 +10,25 @@
 <header><h1>결괏값을 지운 차트</h1><p id="say" aria-live="polite"></p></header>
 <main>
   <section id="sheet"><div id="who" role="group" aria-label="환자 고르기"></div><p id="info"></p>
+    <div id="win" role="group" aria-label="모델이 볼 시간"></div>
     <canvas id="chart" tabindex="0" role="img" aria-label="48시간 동안의 측정과 검사 시점. 빈 곳을 누르면 검사를 더하고 점을 누르면 지운다. 화살표로 옮기고 엔터로 더하거나 지운다"></canvas>
     <p id="hint"></p></section>
   <aside><h2>시점만 본 모델이 매긴 위험</h2><p id="risk"></p><div id="gauge"><i></i><b></b></div><p id="why"></p>
     <div id="act"><button type="button" id="more">혈액 검사를 두 배로</button><button type="button" id="less">혈액 검사를 절반으로</button><button type="button" id="vent">인공호흡기 기록 지우기</button><button type="button" id="undo">처음으로</button><button type="button" id="val" aria-pressed="false">지운 수치 보기</button></div></aside>
 </main>
 <section id="cmp"><h2>수치를 지워도 얼마나 맞히나</h2><div id="bars"></div><p>한 번도 보지 않은 4,000명에서 잰 AUROC입니다. 숨진 환자와 퇴원한 환자를 한 명씩 골랐을 때 숨진 쪽의 위험을 더 높게 매길 확률이고, 0.5면 동전 던지기와 같습니다.</p></section>
+<section id="deep">
+  <h2 id="dh"></h2><div id="ward"></div><p>시점만 보고 어느 병동인지 맞히게 하면 78.3%를 맞힙니다. 가장 많은 병동으로만 찍으면 34.4%입니다. 점무늬에 병동의 습관이 담겨 있다는 뜻입니다. 병동을 하나씩 떼어 재면 심장 수술 회복실을 빼고는 전체 성적보다 낮아지고, 그 병동을 빼고 배우면 네 곳 모두 더 낮아집니다.</p>
+  <h2>처음 몇 시간만 보아도</h2><div id="hours"></div><p>병동과 시간의 성적은 모델 셋의 답을 평균해 재어, 위의 막대와 0.01 안에서 다릅니다.</p>
+  <h2>두 모델이 엇갈리면 어느 쪽이 맞나</h2><div id="cross"></div><p>두 모델이 저마다 가장 위험하다고 본 800명씩을 견주었습니다. 엇갈릴 때는 수치를 본 쪽이 훨씬 잘 맞습니다. 시점만 위험하다고 한 사람은 검사를 많이 받았지만 대부분 살아서 퇴원했습니다.</p>
+</section>
+<section id="game"><h2>점만 보고 골라 보십시오</h2><p id="gq" aria-live="polite"></p><div id="pair"><div><canvas id="g0" role="img" aria-label="환자 가의 48시간 시점"></canvas><button type="button" data-g="0">환자 가</button></div><div><canvas id="g1" role="img" aria-label="환자 나의 48시간 시점"></canvas><button type="button" data-g="1">환자 나</button></div></div><button type="button" id="next" hidden>다음 두 사람</button><p>같은 병동에서 숨진 사람과 퇴원한 사람을 하나씩 무작위로 뽑은 열두 쌍입니다. 위 칸은 늘 재는 것, 파란 바탕은 피 검사입니다. 화면의 모델은 이 열두 쌍 가운데 11쌍을 맞히지만, 같은 병동에서 만들 수 있는 모든 쌍에서는 70.4%를 맞힙니다. 열두 쌍의 성적은 운이 좋은 편입니다.</p></section>
 <footer>
   <h2>이것이 왜 문제인가요</h2>
   <p>검사는 저절로 생기지 않습니다. 의료진이 환자를 보고 정합니다. 그래서 검사 시점에는 이미 의료진의 판단이 들어 있고, 모델은 환자의 몸이 아니라 그 판단을 배울 수 있습니다. 병원이 검사하는 습관을 바꾸면 환자는 그대로인데 위험만 달라집니다.</p>
-  <ul><li>검사 횟수를 두 배로 늘리면, 시점만 본 모델이 고위험으로 찍는 환자가 10.0%에서 13.5%로 늡니다. 절반으로 줄이면 6.2%로 줍니다. 수치를 함께 본 모델은 9.8%와 10.8%로 거의 흔들리지 않습니다. 환자마다 달라서, 거의 바뀌지 않거나 반대로 움직이는 사람도 있습니다.</li><li>시점만 본 모델이 가장 많이 기댄 것은 인공호흡기를 쓴 기록입니다. 이것과 산소 농도를 빼도 AUROC는 0.750이고, 혈액 검사 시점만 남겨도 0.723입니다.</li><li>수치에 시점을 더해도 0.853에서 0.858로 거의 늘지 않습니다. 이 자료에서는 수치가 시점의 정보를 대부분 품고 있습니다.</li><li>자주 검사해서 위험한 것이 아닙니다. 위험해 보여서 자주 검사한 것인지, 병동의 습관인지는 이 자료로 가릴 수 없습니다.</li><li>화면의 위험은 브라우저에서 바로 셈하는 단순한 모델(AUROC 0.745)의 값입니다. 막대의 0.767은 더 복잡한 모델의 것입니다.</li><li>이름을 지우고 공개한 어른 환자의 기록입니다. 중환자실에 48시간 넘게 있던 사람만 들어 있습니다. 진료에 쓸 수 없습니다.</li></ul>
-  <p>자료: <a href="https://physionet.org/content/challenge-2012/1.0.0/">PhysioNet/Computing in Cardiology Challenge 2012</a> (Silva 외), <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. 환자 여덟 명의 기록과 12,000명에서 계산한 값을 담았습니다.</p>
+  <ul><li>검사 횟수를 두 배로 늘리면, 시점만 본 모델이 고위험으로 찍는 환자가 10.0%에서 13.5%로 늡니다. 절반으로 줄이면 6.2%로 줍니다. 수치를 함께 본 모델은 9.8%와 10.8%로 거의 흔들리지 않습니다. 환자마다 달라서, 거의 바뀌지 않거나 반대로 움직이는 사람도 있습니다.</li><li>시점만 본 모델이 가장 많이 기댄 것은 인공호흡기를 쓴 기록입니다. 이것과 산소 농도를 빼도 AUROC는 0.750이고, 혈액 검사 시점만 남겨도 0.723입니다.</li><li>수치에 시점을 더해도 0.853에서 0.858로 거의 늘지 않습니다. 이 자료에서는 수치가 시점의 정보를 대부분 품고 있습니다.</li><li>언제인지도 지우고 48시간 동안 "쟀다, 안 쟀다"만 37칸에 남겨도 0.697입니다.</li><li>수치만 본 모델에도 시점이 조금 샙니다. 항목마다 값 하나만 무작위로 뽑아 쓰면 0.853이 0.801로 내려갑니다. 새는 양과 정말로 잃은 수치가 섞인 값이라, 둘을 가르지는 못했습니다.</li><li>배울 때 혈액 검사를 무작위로 빼 보이면 덜 흔들립니다. 검사가 30%로 줄 때 고위험으로 찍히는 비율이 그대로 배우면 10.0%에서 3.0%로, 흔들며 배우면 5.3%로 줄었습니다. 막지는 못했습니다.</li><li>자주 검사해서 위험한 것이 아닙니다. 병동의 습관이 섞인 것은 보였지만, 한 병동 안에서 위험해 보여 자주 검사한 것인지까지는 이 자료로 가릴 수 없습니다.</li><li>화면의 위험은 브라우저에서 바로 셈하는 단순한 모델(AUROC 0.745)의 값입니다. 막대의 0.767은 더 복잡한 모델의 것입니다.</li><li>이름을 지우고 공개한 어른 환자의 기록입니다. 중환자실에 48시간 넘게 있던 사람만 들어 있습니다. 진료에 쓸 수 없습니다.</li></ul>
+  <p>자료: <a href="https://physionet.org/content/challenge-2012/1.0.0/">PhysioNet/Computing in Cardiology Challenge 2012</a> (Silva 외), <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. 환자 여덟 명의 기록, 골라 보기에 쓴 스물네 명의 측정 시점, 12,000명에서 계산한 값을 담았습니다.</p>
 </footer>
-<script src="data.js"></script><script src="risk.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="extra.js"></script><script src="risk.js"></script><script src="app.js"></script>
 </body>
 </html>
